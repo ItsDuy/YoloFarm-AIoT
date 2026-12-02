@@ -1,0 +1,20 @@
+Connected Succesfully!!
+Subscribed to Topic!!!
+
+dataset_test/Binh thuong/000.jpg: Binh thuong 99% -> lenh A
+   -> PUBLISH YoloFarm_2352181/feeds/V7 = A
+   <- server tra ve YoloFarm_2352181/feeds/V7 = A  (tre 5 ms)
+dataset_test/Vang la/000.jpg: Vang la 100% -> lenh B
+   -> PUBLISH YoloFarm_2352181/feeds/V7 = B
+   <- server tra ve YoloFarm_2352181/feeds/V7 = B  (tre 5 ms)
+dataset_test/Sau benh/000.jpg: Sau benh 83% -> lenh C
+   -> PUBLISH YoloFarm_2352181/feeds/V7 = C
+   <- server tra ve YoloFarm_2352181/feeds/V7 = C  (tre 8 ms)
+dataset/Ca chua chin/004.jpg: Ca chua chin 100% -> lenh D
+   -> PUBLISH YoloFarm_2352181/feeds/V7 = D
+   <- server tra ve YoloFarm_2352181/feeds/V7 = D  (tre 5 ms)
+dataset/Ca chua song/000.jpg: Ca chua song 100% -> lenh E
+   -> PUBLISH YoloFarm_2352181/feeds/V7 = E
+   <- server tra ve YoloFarm_2352181/feeds/V7 = E  (tre 6 ms)
+
+Do tre publish -> server -> nhan lai: TB 6 ms, max 8 ms (5 lenh)

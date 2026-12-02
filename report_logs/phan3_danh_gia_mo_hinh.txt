@@ -1,0 +1,33 @@
+== dataset_test: 120 anh ==
+Lop              N   Dung  Conf TB (dung)  Conf min (dung)  Conf TB (sai)
+Binh thuong     40    98%            0.98             0.57           0.50
+Vang la         40   100%            1.00             1.00            nan
+Sau benh        40    95%            0.99             0.74           0.80
+Nguong | Duoc gui (conf>=nguong) | Dung trong so duoc gui | Bo qua
+ 0.50  |                   100% |                    98% |    0%
+ 0.60  |                    98% |                    98% |    2%
+ 0.70  |                    98% |                    99% |    3%
+ 0.80  |                    97% |                    99% |    3%
+ 0.90  |                    96% |                    99% |    4%
+ 0.95  |                    93% |                    99% |    7%
+Anh doan sai (that -> doan, conf):
+  Sau benh -> Binh thuong (0.96)
+  Sau benh -> Vang la (0.65)
+  Binh thuong -> Vang la (0.50)
+== dataset: 405 anh ==
+Lop              N   Dung  Conf TB (dung)  Conf min (dung)  Conf TB (sai)
+Binh thuong    100   100%            1.00             0.73            nan
+Vang la        100    99%            1.00             0.98           0.85
+Sau benh       100    99%            1.00             0.94           0.73
+Ca chua chin    51   100%            1.00             0.99            nan
+Ca chua song    54   100%            1.00             0.98            nan
+Nguong | Duoc gui (conf>=nguong) | Dung trong so duoc gui | Bo qua
+ 0.50  |                   100% |                   100% |    0%
+ 0.60  |                   100% |                   100% |    0%
+ 0.70  |                   100% |                   100% |    0%
+ 0.80  |                   100% |                   100% |    0%
+ 0.90  |                    99% |                   100% |    1%
+ 0.95  |                    99% |                   100% |    1%
+Anh doan sai (that -> doan, conf):
+  Vang la -> Sau benh (0.85)
+  Sau benh -> Binh thuong (0.73)

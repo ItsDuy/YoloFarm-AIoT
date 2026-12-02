@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#37474f"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1565c0"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="900" fill="#ffffff"/>
+  <text x="800" y="48" text-anchor="middle" font-size="30" font-weight="bold" fill="#263238">Kiến trúc kết nối YoloFarm qua server MQTT OhStem</text>
+
+  <!-- YoloBIT -->
+  <rect x="40" y="110" width="430" height="560" rx="16" fill="#fff8e1" stroke="#f9a825" stroke-width="3"/>
+  <text x="255" y="150" text-anchor="middle" font-size="26" font-weight="bold" fill="#e65100">Mạch YoloBIT</text>
+  <text x="255" y="178" text-anchor="middle" font-size="17" fill="#6d4c41">kết nối Wi‑Fi, chương trình kéo thả Phần 1</text>
+  <text x="70" y="222" font-size="19" font-weight="bold" fill="#37474f">Cảm biến (đầu vào)</text>
+  <text x="80" y="252" font-size="18" fill="#37474f">• DHT20: nhiệt độ, độ ẩm KK</text>
+  <text x="80" y="280" font-size="18" fill="#37474f">• Độ ẩm đất (P1)</text>
+  <text x="80" y="308" font-size="18" fill="#37474f">• Ánh sáng (P2)</text>
+  <text x="70" y="352" font-size="19" font-weight="bold" fill="#37474f">Cơ cấu chấp hành (đầu ra)</text>
+  <text x="80" y="382" font-size="18" fill="#37474f">• Máy bơm 1 (P10), Máy bơm 2 (P13)</text>
+  <text x="80" y="410" font-size="18" fill="#37474f">• Đèn RGB (P0), Servo phân loại (P4)</text>
+  <text x="80" y="438" font-size="18" fill="#37474f">• Màn hình LCD1602</text>
+  <text x="70" y="482" font-size="19" font-weight="bold" fill="#37474f">Chu kỳ gửi</text>
+  <text x="80" y="512" font-size="18" fill="#37474f">• 30 s: V1, V2, V3, V4</text>
+  <text x="80" y="540" font-size="18" fill="#37474f">• 60 s: V5 (GDD), V6 (trạng thái)</text>
+  <text x="80" y="568" font-size="18" fill="#37474f">• Khi đếm quả chín: V8</text>
+  <text x="70" y="612" font-size="19" font-weight="bold" fill="#37474f">Nhận lệnh</text>
+  <text x="80" y="642" font-size="18" fill="#37474f">• V10, V11: bật / tắt bơm (tưới tay)</text>
+
+  <!-- Broker -->
+  <rect x="600" y="230" width="400" height="340" rx="16" fill="#eceff1" stroke="#455a64" stroke-width="3"/>
+  <text x="800" y="276" text-anchor="middle" font-size="26" font-weight="bold" fill="#263238">Server MQTT OhStem</text>
+  <text x="800" y="310" text-anchor="middle" font-size="20" fill="#37474f">mqtt.ohstem.vn : 1883</text>
+  <line x1="630" y1="330" x2="970" y2="330" stroke="#90a4ae" stroke-width="2"/>
+  <text x="800" y="362" text-anchor="middle" font-size="18" fill="#37474f">Username chung:</text>
+  <text x="800" y="390" text-anchor="middle" font-size="20" font-weight="bold" fill="#c62828">YoloFarm_2352181</text>
+  <text x="800" y="430" text-anchor="middle" font-size="18" fill="#37474f">Topic: YoloFarm_2352181/feeds/Vx</text>
+  <text x="800" y="466" text-anchor="middle" font-size="16" fill="#546e7a">V1 RT · V2 RH · V3 SM · V4 LUX · V5 GDD</text>
+  <text x="800" y="492" text-anchor="middle" font-size="16" fill="#546e7a">V6 trạng thái · V7 lệnh AI · V8 quả chín</text>
+  <text x="800" y="518" text-anchor="middle" font-size="16" fill="#546e7a">V10, V11 máy bơm</text>
+  <!-- Dashboard -->
+  <rect x="1130" y="110" width="430" height="250" rx="16" fill="#e3f2fd" stroke="#1565c0" stroke-width="3"/>
+  <text x="1345" y="150" text-anchor="middle" font-size="26" font-weight="bold" fill="#0d47a1">Dashboard IoT OhStem</text>
+  <text x="1160" y="196" font-size="18" fill="#37474f">• Đồng hồ / biểu đồ: V1 – V5</text>
+  <text x="1160" y="226" font-size="18" fill="#37474f">• Ô Tình trạng cây: V6</text>
+  <text x="1160" y="256" font-size="18" fill="#37474f">• Số quả chín: V8</text>
+  <text x="1160" y="286" font-size="18" fill="#37474f">• Công tắc Máy bơm 1, 2: V10, V11</text>
+  <text x="1160" y="330" font-size="16" fill="#546e7a">Tên Dashboard = username MQTT</text>
+
+  <!-- PC -->
+  <rect x="1130" y="420" width="430" height="290" rx="16" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/>
+  <text x="1345" y="460" text-anchor="middle" font-size="26" font-weight="bold" fill="#1b5e20">Máy tính – Python</text>
+  <text x="1345" y="488" text-anchor="middle" font-size="17" fill="#33691e">paho-mqtt 1.6.1</text>
+  <text x="1160" y="528" font-size="18" font-weight="bold" fill="#37474f">Phần 2: mqtt.py (MQTTHelper)</text>
+  <text x="1170" y="556" font-size="18" fill="#37474f">• subscribe feeds/+ : nhận mọi kênh</text>
+  <text x="1170" y="584" font-size="18" fill="#37474f">• publish V6 mỗi 10 s (ví dụ)</text>
+  <text x="1160" y="624" font-size="18" font-weight="bold" fill="#37474f">Phần 3: ai_mqtt.py</text>
+  <text x="1170" y="652" font-size="18" fill="#37474f">• Camera → mô hình Keras (5 lớp)</text>
+  <text x="1170" y="680" font-size="18" fill="#37474f">• xác suất ≥ 0.8 → publish A–F lên V7</text>
+
+  <!-- YoloBIT <-> Broker -->
+  <line x1="472" y1="330" x2="596" y2="330" stroke="#37474f" stroke-width="3" marker-end="url(#a)"/>
+  <text x="534" y="300" text-anchor="middle" font-size="17" fill="#37474f">publish</text>
+  <text x="532" y="320" text-anchor="middle" font-size="15" font-weight="bold" fill="#37474f">V1–V6, V8</text>
+  <line x1="596" y1="450" x2="472" y2="450" stroke="#37474f" stroke-width="3" marker-end="url(#a)"/>
+  <text x="534" y="420" text-anchor="middle" font-size="17" fill="#37474f">subscribe</text>
+  <text x="534" y="440" text-anchor="middle" font-size="17" font-weight="bold" fill="#37474f">V10, V11</text>
+  <text x="534" y="476" text-anchor="middle" font-size="15" fill="#2e7d32">(+ V7 ở Phần 3)</text>
+  <text x="534" y="530" text-anchor="middle" font-size="15" fill="#546e7a">qua Wi‑Fi</text>
+
+  <!-- Broker <-> Dashboard -->
+  <line x1="1002" y1="300" x2="1126" y2="250" stroke="#1565c0" stroke-width="3" marker-end="url(#ab)"/>
+  <text x="1058" y="226" text-anchor="middle" font-size="16" fill="#1565c0">hiển thị</text>
+  <text x="1058" y="246" text-anchor="middle" font-size="16" font-weight="bold" fill="#1565c0">V1–V8</text>
+  <line x1="1126" y1="320" x2="1002" y2="360" stroke="#1565c0" stroke-width="3" marker-end="url(#ab)"/>
+  <text x="1068" y="380" text-anchor="middle" font-size="16" fill="#1565c0">bật/tắt</text>
+  <text x="1068" y="400" text-anchor="middle" font-size="16" font-weight="bold" fill="#1565c0">V10, V11</text>
+
+  <!-- Broker <-> PC -->
+  <line x1="1002" y1="485" x2="1126" y2="485" stroke="#2e7d32" stroke-width="3" marker-end="url(#ag)"/>
+  <text x="1064" y="455" text-anchor="middle" font-size="16" fill="#2e7d32">nhận</text>
+  <text x="1064" y="475" text-anchor="middle" font-size="16" font-weight="bold" fill="#2e7d32">feeds/+</text>
+  <line x1="1126" y1="540" x2="1002" y2="540" stroke="#2e7d32" stroke-width="3" marker-end="url(#ag)"/>
+  <text x="1064" y="564" text-anchor="middle" font-size="16" fill="#2e7d32">gửi</text>
+  <text x="1064" y="584" text-anchor="middle" font-size="16" font-weight="bold" fill="#2e7d32">V6, V7</text>
+
+  <!-- Note -->
+  <rect x="40" y="770" width="1520" height="96" rx="12" fill="#fffde7" stroke="#fbc02d" stroke-width="2"/>
+  <text x="800" y="808" text-anchor="middle" font-size="20" font-weight="bold" fill="#5d4037">Ba nơi phải dùng chung một username: khối kết nối MQTT trên YoloBIT, tên Dashboard và MQTT_USERNAME trong mqtt.py</text>
+  <text x="800" y="842" text-anchor="middle" font-size="18" fill="#5d4037">Broker chỉ chuyển tiếp tin nhắn: mỗi bên publish lên kênh của mình và subscribe kênh cần nhận, không nối trực tiếp với nhau.</text>
+</svg>

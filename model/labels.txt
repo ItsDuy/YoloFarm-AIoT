@@ -1,0 +1,5 @@
+0 Binh thuong
+1 Vang la
+2 Sau benh
+3 Ca chua chin
+4 Ca chua song
