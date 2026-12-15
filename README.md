@@ -28,17 +28,20 @@ Trong các bản chia sẻ, tên và mật khẩu Wi‑Fi đã được thay b�
 .
 ├── mqtt.py                         # Lớp MQTTHelper + hàm feed("Vx") (Phần 2, 3)
 ├── multi_displicine_mqtt_example.py# Ví dụ Phần 2: nhận mọi kênh, gửi V6 mỗi 10 giây
+├── listen_feeds.py                 # Phần 2: lắng nghe <username>/feeds/+ trong N giây
 ├── ai_mqtt.py                      # Phần 3: camera -> mô hình -> publish lệnh A–F lên V7
 ├── ai_mqtt_demo_anh.py             # Phần 3: kiểm thử bằng ảnh có sẵn (không cần camera / YoloBIT)
 ├── eval_model.py                   # Phần 3: đánh giá độ chính xác theo ngưỡng
 ├── capture_background.py           # Chụp ảnh cho lớp "Anh nen" bằng webcam
-├── model/keras_model.h5, labels.txt# Mô hình Teachable Machine (Keras)
+├── yolobit_sim.py                  # Giả lập mạch YoloBIT qua MQTT (không cần phần cứng)
+├── model/keras_model.h5, labels.txt# Mô hình Teachable Machine (Keras), 6 lớp
 ├── ohstem/
 │   ├── phan1_yolobit_YoloFarm.json     # Chương trình YoloBIT Phần 1
 │   ├── phan1_lap_trinh_AI_camera.json  # Chương trình Lập trình AI (camera, gửi A–F qua serial)
 │   └── phan3_yolobit_nhan_V7.json      # Chương trình YoloBIT Phần 3 (nhận lệnh AI qua kênh V7)
 ├── docs/kien_truc_phan2.png        # Sơ đồ kiến trúc (Hình 2.1)
-├── report_logs/                    # Log terminal khi chạy thử (minh chứng)
+├── docs/hinh/                      # Ảnh chụp terminal dùng trong báo cáo (Hình 3.5–3.7)
+├── report_logs/                    # Log terminal khi chạy thử (minh chứng) và nguồn ảnh nền
 └── requirements.txt
 ```
 
@@ -143,14 +146,17 @@ Luồng xử lý: **Camera PC (OpenCV) → mô hình Keras → nếu xác suất
 dataset_test/
 ├── Binh thuong/*.jpg
 ├── Vang la/*.jpg
-└── Sau benh/*.jpg
+├── Sau benh/*.jpg
+└── Anh nen/*.jpg
 ```
+
+Tập huấn luyện (`dataset/`) có 6 lớp, 505 ảnh: Binh thuong 100, Vang la 100, Sau benh 100, Ca chua chin 51, Ca chua song 54, Anh nen 100.
 
 ```bash
 python eval_model.py dataset_test
 ```
 
-Kết quả của nhóm (120 ảnh kiểm tra không dùng khi huấn luyện): Bình thường 98%, Vàng lá 100%, Sâu bệnh 95%; ở ngưỡng 0.8 có 97% ảnh được gửi lệnh và 99% trong số đó đúng. Log: [`report_logs/phan3_danh_gia_mo_hinh.txt`](report_logs/phan3_danh_gia_mo_hinh.txt).
+Kết quả của nhóm (150 ảnh kiểm tra không dùng khi huấn luyện): Bình thường 100%, Vàng lá 100%, Sâu bệnh 98%, Ảnh nền 100% (149/150 ảnh đúng); ở ngưỡng 0.8 có 97% ảnh được gửi lệnh và 99% trong số đó đúng. Log: [`report_logs/phan3_danh_gia_mo_hinh.txt`](report_logs/phan3_danh_gia_mo_hinh.txt).
 
 > Thư mục ảnh (`dataset/`, `dataset_test/`) không đưa lên repo; tự tạo theo cấu trúc trên.
 
@@ -165,9 +171,13 @@ Lấy 1 ảnh mỗi lớp, nhận dạng, publish lệnh lên V7 và chờ serve
 ```
 dataset_test/Binh thuong/000.jpg: Binh thuong 99% -> lenh A
    -> PUBLISH YoloFarm_2352181/feeds/V7 = A
-   <- server tra ve YoloFarm_2352181/feeds/V7 = A  (tre 5 ms)
+   <- server tra ve YoloFarm_2352181/feeds/V7 = A  (tre 9 ms)
 ...
-Do tre publish -> server -> nhan lai: TB 6 ms, max 8 ms (5 lenh)
+dataset_test/Anh nen/000.jpg: Anh nen 100% -> lenh F
+   -> PUBLISH YoloFarm_2352181/feeds/V7 = F
+   <- server tra ve YoloFarm_2352181/feeds/V7 = F  (tre 41 ms)
+
+Do tre publish -> server -> nhan lai: TB 12 ms, max 41 ms (6 lenh)
 ```
 
 Log: [`report_logs/phan3_ai_gui_V7.txt`](report_logs/phan3_ai_gui_V7.txt).
@@ -184,15 +194,25 @@ Log: [`report_logs/phan3_ai_gui_V7.txt`](report_logs/phan3_ai_gui_V7.txt).
    Cửa sổ camera hiện `<lớp> <xác suất> -> <lệnh>`; terminal in `PUBLISH .../V7 = X` mỗi khi gửi. Nhấn `q` để thoát.
 3. macOS: cấp quyền Camera cho Terminal (System Settings → Privacy & Security → Camera).
 
-### 4. Thêm lớp "Anh nen" (lệnh F)
+### 4. Lớp "Anh nen" (lệnh F)
 
-`model/labels.txt` hiện có 5 lớp nên lệnh F chưa được gửi (cờ đếm quả chín không tự đặt lại). Để bổ sung:
+Mô hình hiện tại có 6 lớp; lớp `Anh nen` (băng chuyền trống) giúp gửi lệnh F để YoloBIT đặt lại cờ đếm quả chín. Ảnh nền là ảnh băng chuyền lấy từ Wikimedia Commons, Openverse (giấy phép Creative Commons) và 1 ảnh nền trong bộ não AI_Farm của OhStem: 44 ảnh gốc cho tập huấn luyện (thêm ảnh lật ngang và cắt giữa, đủ 100 ảnh), 15 ảnh gốc khác cho tập kiểm tra (thêm ảnh lật ngang, 30 ảnh). Danh sách nguồn: [`report_logs/anh_nen_nguon.txt`](report_logs/anh_nen_nguon.txt).
+
+Khi chạy camera thật, nên chụp thêm ảnh nền bằng chính camera của hệ thống rồi huấn luyện lại:
 
 ```bash
 python capture_background.py 150   # chụp 150 ảnh nền vào dataset/Anh nen/
 ```
 
-Huấn luyện lại trên Teachable Machine với 6 lớp, xuất Keras và chép đè vào `model/`. Tên lớp mới phải là `Anh nen` (đã có trong `CMD_MAP`).
+Huấn luyện lại trên Teachable Machine với 6 lớp (tên lớp giống `model/labels.txt`), xuất Keras và chép đè vào `model/`.
+
+### 5. Giả lập mạch YoloBIT (không cần phần cứng)
+
+```bash
+python yolobit_sim.py --fast
+```
+
+Giả lập đúng logic chương trình `ohstem/phan3_yolobit_nhan_V7.json`: cảm biến là số ngẫu nhiên, LCD / đèn RGB / servo / máy bơm được in ra terminal; nhận lệnh AI qua V7 và gửi V1–V6, V8. Chạy song song với `ai_mqtt_demo_anh.py` để thấy mạch giả lập phản hồi. Đây là giả lập, không thay cho kiểm thử trên mạch thật.
 
 ## Lỗi thường gặp
 
